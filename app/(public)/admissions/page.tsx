@@ -65,11 +65,11 @@ export default async function AdmissionsPage({
         <p className="text-dark-400 text-sm mt-1">{count || 0} admissions found</p>
       </div>
 
-      <div className="flex gap-6">
-        <div className="w-64 flex-shrink-0">
+      <div className="flex flex-col lg:flex-row gap-6">
+        <div className="hidden lg:block w-64 flex-shrink-0">
           <FilterSidebar organizations={organizations || []} postType="admission" />
         </div>
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 w-full">
           <div className="grid md:grid-cols-2 gap-4">
             {posts?.map((post) => (
               <PostCard key={post.id} post={post} />

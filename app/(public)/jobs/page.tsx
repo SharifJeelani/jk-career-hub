@@ -68,14 +68,14 @@ export default async function JobsPage({
         </p>
       </div>
 
-      <div className="flex gap-6">
-        {/* Sidebar */}
-        <div className="w-64 flex-shrink-0">
+      <div className="flex flex-col lg:flex-row gap-6">
+        {/* Sidebar — hidden on mobile */}
+        <div className="hidden lg:block w-64 flex-shrink-0">
           <FilterSidebar organizations={organizations || []} postType="job" />
         </div>
 
         {/* Content */}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 w-full">
           {/* Search */}
           <div className="mb-4">
             <form action="/jobs" method="get">

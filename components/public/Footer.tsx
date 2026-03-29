@@ -36,14 +36,14 @@ export default function Footer({ menus, siteName, socialLinks, whatsappNumber, t
   ];
 
   return (
-    <footer className="border-t border-dark-800/50 bg-dark-950 hidden lg:block">
+    <footer className="border-t border-dark-800/50 bg-dark-950">
       {/* Gradient separator */}
       <div className="h-px bg-gradient-to-r from-transparent via-primary-500/30 to-transparent" />
 
-      <div className="container-main py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="container-main py-8">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Brand */}
-          <div className="lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-primary-500/20">
                 JK
