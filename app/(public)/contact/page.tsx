@@ -52,8 +52,9 @@ export default function ContactPage() {
           <div className="card">
             <h2 className="font-semibold mb-3">Contact Info</h2>
             <div className="space-y-3 text-sm">
-              <div className="flex items-start gap-2"><Mail className="h-4 w-4 text-primary-400 mt-0.5 shrink-0" /><div><p className="text-dark-400">Email</p><p>support@jkcareerhub.com</p></div></div>
-              <div className="flex items-start gap-2"><Phone className="h-4 w-4 text-primary-400 mt-0.5 shrink-0" /><div><p className="text-dark-400">Phone</p><p>+91 9876543210</p></div></div>
+              <div className="flex items-start gap-2"><Mail className="h-4 w-4 text-primary-400 mt-0.5 shrink-0" /><div><p className="text-dark-400">Email</p><a href="mailto:akhoonsharif@gmail.com" className="hover:text-primary-400 transition-colors">akhoonsharif@gmail.com</a></div></div>
+              <div className="flex items-start gap-2"><Phone className="h-4 w-4 text-primary-400 mt-0.5 shrink-0" /><div><p className="text-dark-400">Phone / WhatsApp</p><a href="tel:+919622773640" className="hover:text-primary-400 transition-colors">+91 9622773640</a></div></div>
+              <div className="flex items-start gap-2"><svg className="h-4 w-4 text-primary-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.256 14.4l-2.965-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.565 2.186z"/></svg><div><p className="text-dark-400">Telegram</p><a href="https://t.me/+919622773640" target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors">+91 9622773640</a></div></div>
               <div className="flex items-start gap-2"><MapPin className="h-4 w-4 text-primary-400 mt-0.5 shrink-0" /><div><p className="text-dark-400">Address</p><p>Jammu & Kashmir, India</p></div></div>
             </div>
           </div>
