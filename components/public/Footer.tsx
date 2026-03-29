@@ -129,7 +129,7 @@ export default function Footer({ menus, siteName, socialLinks, whatsappNumber, t
 
       {/* Bottom Bar */}
       <div className="border-t border-dark-800/50">
-        <div className="container-main py-5">
+        <div className="container-main py-5 pb-24 lg:pb-5">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs text-dark-500">
               &copy; {new Date().getFullYear()} {siteName}. All rights reserved.
