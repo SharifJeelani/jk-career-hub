@@ -32,7 +32,7 @@ export async function GET(request: Request) {
           await admin.from('users').insert({
             auth_id: user.id,
             email: user.email || '',
-            full_name: meta.full_name || meta.name || user.email?.split('@')[0] || '',
+            name: meta.full_name || meta.name || user.email?.split('@')[0] || '',
             avatar_url: meta.avatar_url || meta.picture || '',
             phone: user.phone || '',
             role: 'user',

@@ -28,46 +28,93 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const supabase = createClient();
 
-  const fetchUser = useCallback(async (authId: string, retries = 3) => {
-    const { data } = await supabase
-      .from('users')
-      .select('*')
-      .eq('auth_id', authId)
-      .single();
+  // Build a user object from auth metadata so UI always works
+  // even if the DB row isn't ready yet
+  const buildUserFromAuth = useCallback((authU: AuthUser): User => {
+    const meta = authU.user_metadata || {};
+    return {
+      id: authU.id,
+      auth_id: authU.id,
+      email: authU.email || '',
+      name: meta.full_name || meta.name || authU.email?.split('@')[0] || 'User',
+      avatar_url: meta.avatar_url || meta.picture || null,
+      phone: authU.phone || '',
+      role: 'user',
+      is_active: true,
+      plan: 'free',
+      saved_posts: [],
+      applied_posts: [],
+      fcm_tokens: [],
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    } as unknown as User;
+  }, []);
 
-    if (data) {
-      setUser(data);
-    } else if (retries > 0) {
-      // User row may not be created yet (callback still processing)
-      // Retry after a short delay
-      setTimeout(() => fetchUser(authId, retries - 1), 1000);
-    } else {
-      setUser(null);
+  // Ensure user row exists in DB — create it if missing
+  const ensureUserRow = useCallback(async (authU: AuthUser) => {
+    try {
+      const res = await fetch('/api/auth/ensure-user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.user) setUser(data.user);
+      }
+    } catch {
+      // Silently fail — user is still logged in via authUser
     }
-  }, [supabase]);
+  }, []);
+
+  const fetchUser = useCallback(async (authU: AuthUser) => {
+    // Immediately set UI from auth metadata (no loading delay)
+    setUser(buildUserFromAuth(authU));
+
+    // Then try to get the real DB row
+    try {
+      const { data, error } = await supabase
+        .from('users')
+        .select('*')
+        .eq('auth_id', authU.id)
+        .single();
+
+      if (data && !error) {
+        setUser(data);
+      } else {
+        // DB row missing or RLS issue — ensure it gets created
+        await ensureUserRow(authU);
+      }
+    } catch {
+      // Keep the auth-metadata fallback user
+      await ensureUserRow(authU);
+    }
+  }, [supabase, buildUserFromAuth, ensureUserRow]);
 
   useEffect(() => {
+    // Get initial session
+    supabase.auth.getSession().then(({ data: { session: s } }) => {
+      setSession(s);
+      setAuthUser(s?.user ?? null);
+      if (s?.user) {
+        fetchUser(s.user);
+      } else {
+        setIsLoading(false);
+      }
+    });
+
+    // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, currentSession) => {
         setSession(currentSession);
         setAuthUser(currentSession?.user ?? null);
         if (currentSession?.user) {
-          await fetchUser(currentSession.user.id);
+          await fetchUser(currentSession.user);
         } else {
           setUser(null);
         }
         setIsLoading(false);
       }
     );
-
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
-      setSession(s);
-      setAuthUser(s?.user ?? null);
-      if (s?.user) {
-        fetchUser(s.user.id);
-      }
-      setIsLoading(false);
-    });
 
     return () => subscription.unsubscribe();
   }, [supabase, fetchUser]);
@@ -99,9 +146,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const refreshUser = async () => {
-    if (authUser) {
-      await fetchUser(authUser.id);
-    }
+    if (authUser) await fetchUser(authUser);
   };
 
   const isAdmin = user?.role === 'admin' || user?.role === 'editor' || user?.role === 'moderator';
