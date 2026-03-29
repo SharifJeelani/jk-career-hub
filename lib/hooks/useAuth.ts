@@ -143,6 +143,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAuthUser(null);
     setUser(null);
     setSession(null);
+    // Force full page reload so server components re-render as logged out
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+    }
   };
 
   const refreshUser = async () => {

@@ -1,13 +1,11 @@
 // file: app/api/auth/ensure-user/route.ts
-// Called by useAuth when the user row is missing from the DB.
-// Uses the service-role client to bypass RLS completely.
+// Creates user row if missing. Never downgrades an existing admin/editor role.
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { NextResponse } from 'next/server';
 
 export async function POST() {
   try {
-    // Get the currently logged-in user from the session cookie
     const supabase = createServerSupabaseClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
 
@@ -15,13 +13,38 @@ export async function POST() {
       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
     }
 
-    const admin = createAdminClient(); // bypasses RLS
+    const admin = createAdminClient();
     const meta = user.user_metadata || {};
 
-    // Upsert — create row if missing, update if exists
+    // Check if user row already exists
+    const { data: existing } = await admin
+      .from('users')
+      .select('*')
+      .eq('auth_id', user.id)
+      .single();
+
+    if (existing) {
+      // Row exists — update name/avatar but NEVER downgrade role
+      const { data, error } = await admin
+        .from('users')
+        .update({
+          name: meta.full_name || meta.name || existing.name || user.email?.split('@')[0] || 'User',
+          avatar_url: meta.avatar_url || meta.picture || existing.avatar_url || null,
+          email: user.email || existing.email,
+          is_active: true,
+        })
+        .eq('auth_id', user.id)
+        .select()
+        .single();
+
+      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ user: data });
+    }
+
+    // Row doesn't exist — create it
     const { data, error } = await admin
       .from('users')
-      .upsert({
+      .insert({
         auth_id: user.id,
         email: user.email || '',
         name: meta.full_name || meta.name || user.email?.split('@')[0] || 'User',
@@ -29,18 +52,13 @@ export async function POST() {
         phone: user.phone || null,
         role: 'user',
         is_active: true,
-      }, {
-        onConflict: 'auth_id',
-        ignoreDuplicates: false,
       })
       .select()
       .single();
 
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
-    }
-
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ user: data });
+
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
