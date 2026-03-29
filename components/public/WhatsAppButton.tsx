@@ -17,7 +17,7 @@ export default function WhatsAppButton() {
       {open && (
         <div className="flex flex-col gap-2 animate-slide-up">
           <a
-            href="https://wa.me/919876543210?text=Hi, I need career guidance"
+            href="https://wa.me/919622773640?text=Hi, I need career guidance"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 bg-dark-900/95 backdrop-blur-xl border border-dark-700/50 rounded-2xl px-4 py-3 shadow-xl hover:border-dark-600/80 transition-all group"
@@ -43,7 +43,7 @@ export default function WhatsAppButton() {
             </div>
           </a>
           <a
-            href="tel:+919876543210"
+            href="tel:+919622773640"
             className="flex items-center gap-3 bg-dark-900/95 backdrop-blur-xl border border-dark-700/50 rounded-2xl px-4 py-3 shadow-xl hover:border-dark-600/80 transition-all"
           >
             <div className="h-9 w-9 rounded-xl bg-primary-500/10 flex items-center justify-center shrink-0">
@@ -51,7 +51,7 @@ export default function WhatsAppButton() {
             </div>
             <div>
               <p className="text-sm font-semibold">Call Us</p>
-              <p className="text-xs text-dark-400">+91 98765 43210</p>
+              <p className="text-xs text-dark-400">+91 96227 73640</p>
             </div>
           </a>
         </div>

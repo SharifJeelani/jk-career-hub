@@ -24,7 +24,7 @@ export default function GuidancePage() {
         { text: 'Mock interview', included: false },
       ],
       cta: 'Join Free Group',
-      ctaLink: 'https://wa.me/919876543210?text=Hi, I want to join the free guidance group',
+      ctaLink: 'https://wa.me/919622773640?text=Hi, I want to join the free guidance group',
       ctaStyle: 'btn-secondary',
     },
     {
@@ -44,7 +44,7 @@ export default function GuidancePage() {
         { text: 'Priority WhatsApp support', included: true },
       ],
       cta: 'Book Session',
-      ctaLink: 'https://wa.me/919876543210?text=Hi, I want to book a Premium Guidance session',
+      ctaLink: 'https://wa.me/919622773640?text=Hi, I want to book a Premium Guidance session',
       ctaStyle: 'btn-primary',
     },
     {
@@ -63,7 +63,7 @@ export default function GuidancePage() {
         { text: 'Exam strategy & planning', included: true },
       ],
       cta: 'Get VIP Access',
-      ctaLink: 'https://wa.me/919876543210?text=Hi, I want VIP Mentorship access',
+      ctaLink: 'https://wa.me/919622773640?text=Hi, I want VIP Mentorship access',
       ctaStyle: 'btn-gold',
     },
   ];
@@ -103,7 +103,7 @@ export default function GuidancePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://wa.me/919876543210?text=Hi, I need career guidance"
+                href="https://wa.me/919622773640?text=Hi, I need career guidance"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-gold text-base py-4 px-8 animate-float"
@@ -184,7 +184,7 @@ export default function GuidancePage() {
             <h2 className="text-2xl lg:text-3xl font-bold text-white mb-3">Still Confused? Talk to Us Now!</h2>
             <p className="text-white/80 mb-6 max-w-lg mx-auto">Get a free 10-minute consultation call. No obligation, no pressure.</p>
             <a
-              href="https://wa.me/919876543210?text=Hi, I need career guidance for J%26K exams"
+              href="https://wa.me/919622773640?text=Hi, I need career guidance for J%26K exams"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white text-primary-600 font-bold py-3.5 px-8 rounded-xl hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
